@@ -1,0 +1,4350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الموظفين المتكامل | الإصدار 2.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* نظام التصميم المتكامل */
+        :root {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #EFF6FF;
+            --secondary: #10B981;
+            --secondary-dark: #0D9F6E;
+            --secondary-light: #ECFDF5;
+            --accent: #F59E0B;
+            --accent-dark: #D97706;
+            --accent-light: #FEF3C7;
+            --danger: #EF4444;
+            --danger-dark: #DC2626;
+            --danger-light: #FEE2E2;
+            --dark: #1F2937;
+            --dark-light: #374151;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --gray-light: #9CA3AF;
+            --gray-lighter: #E5E7EB;
+            --gray-lightest: #F3F4F6;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --purple: #8B5CF6;
+            --pink: #EC4899;
+            --cyan: #06B6D4;
+            --white: #FFFFFF;
+            --black: #000000;
+            --sidebar-width: 280px;
+            --topbar-height: 70px;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-sm: 4px;
+            --radius: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+        }
+
+        /* إعادة تعيين عام */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        body {
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+            direction: rtl;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* الطباعة */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.5rem; }
+        h5 { font-size: 1.25rem; }
+        h6 { font-size: 1rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        small {
+            font-size: 0.875rem;
+            color: var(--gray-light);
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        /* التخطيط */
+        .container {
+            width: 100%;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--dark);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition);
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--topbar-height);
+            position: sticky;
+            top: 0;
+            background-color: var(--dark);
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.75rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-subtext {
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .sidebar-menu {
+            padding: 1.5rem 0;
+            position: relative;
+        }
+
+        .menu-title {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .menu-list {
+            padding: 0;
+        }
+
+        .menu-item {
+            position: relative;
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .menu-link:hover, 
+        .menu-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .menu-link.active {
+            border-right: 3px solid var(--primary);
+        }
+
+        .menu-icon {
+            margin-left: 0.875rem;
+            font-size: 1.125rem;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-text {
+            flex-grow: 1;
+        }
+
+        .menu-badge {
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.6875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .menu-arrow {
+            transition: var(--transition);
+        }
+
+        .menu-item.active .menu-arrow {
+            transform: rotate(90deg);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .submenu.show {
+            max-height: 500px;
+        }
+
+        .submenu-item {
+            margin-bottom: 0.125rem;
+        }
+
+        .submenu-link {
+            display: block;
+            padding: 0.625rem 1.5rem 0.625rem 3rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .submenu-link:hover, 
+        .submenu-link.active {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            position: sticky;
+            bottom: 0;
+            background-color: var(--dark);
+            z-index: 10;
+        }
+
+        .sidebar-collapse-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .sidebar-collapse-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* شريط التنقل العلوي */
+        .topbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .topbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 1.5rem;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: var(--gray-lighter);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1.25rem 0.75rem 3rem;
+            border: 1px solid var(--gray-lighter);
+            border-radius: var(--radius-full);
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            background-color: var(--gray-lightest);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            right: 1.25rem;
+            transform: translateY(-50%);
+            color: var(--gray);
+            pointer-events: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .topbar-icons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .topbar-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            background-color: var(--gray-lightest);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .topbar-icon:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            background-color: var(--danger);
+            color: var(--white);
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            border: 2px solid var(--white);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            border: 2px solid var(--gray-lighter);
+            transition: var(--transition);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-role {
+            font-size: 0.8125rem;
+            color: var(--gray);
+        }
+
+        /* المحتوى */
+        .content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.9375rem;
+            margin-top: 0.5rem;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-divider {
+            margin: 0 0.5rem;
+            color: var(--gray-lighter);
+            font-size: 0.75rem;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* البطاقات */
+        .card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-lighter);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            position: relative;
+        }
+
+        .card-footer {
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--gray-lighter);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 3rem;
+            opacity: 0.1;
+            color: var(--primary);
+        }
+
+        .card.with-icon {
+            padding-right: 4rem;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6875rem 1.25rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            gap: 0.5rem;
+            line-height: 1;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-lg {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            border-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-dark);
+            border-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-dark);
+            border-color: var(--danger-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline-primary {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-outline-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-outline-accent {
+            background-color: transparent;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-outline-accent:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-outline-danger {
+            background-color: transparent;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .btn-outline-danger:hover {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-light {
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+            border-color: var(--gray-lighter);
+        }
+
+        .btn-light:hover {
+            background-color: var(--gray-lighter);
+            border-color: var(--gray-light);
+        }
+
+        .btn-link {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: transparent;
+            text-decoration: underline;
+        }
+
+        .btn-link:hover {
+            text-decoration: none;
+        }
+
+        .btn-group {
+            display: inline-flex;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-group .btn {
+            border-radius: 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        .btn-group .btn:first-child {
+            border-top-right-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
+
+        .btn-group .btn:last-child {
+            border-top-left-radius: var(--radius);
+            border-bottom-left-radius: var(--radius);
+            border-right: none;
+        }
+
+        /* البادجات */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+            vertical-align: middle;
+            gap: 0.375rem;
+        }
+
+        .badge-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .badge-lg {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .badge-pill {
+            border-radius: var(--radius-full);
+        }
+
+        .badge-primary {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge-secondary {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .badge-accent {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .badge-danger {
+            background-color: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-success {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .badge-warning {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .badge-info {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge-dark {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .badge-light {
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+        }
+
+        /* الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card.primary {
+            border-left-color: var(--primary);
+        }
+
+        .stat-card.secondary {
+            border-left-color: var(--secondary);
+        }
+
+        .stat-card.accent {
+            border-left-color: var(--accent);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--secondary);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--accent);
+        }
+
+        .stat-card.info {
+            border-left-color: var(--primary);
+        }
+
+        .stat-icon {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        .stat-card.primary .stat-icon {
+            color: var(--primary);
+        }
+
+        .stat-card.secondary .stat-icon {
+            color: var(--secondary);
+        }
+
+        .stat-card.accent .stat-icon {
+            color: var(--accent);
+        }
+
+        .stat-card.danger .stat-icon {
+            color: var(--danger);
+        }
+
+        .stat-card.success .stat-icon {
+            color: var(--secondary);
+        }
+
+        .stat-card.warning .stat-icon {
+            color: var(--accent);
+        }
+
+        .stat-card.info .stat-icon {
+            color: var(--primary);
+        }
+
+        .stat-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-title {
+            font-size: 0.9375rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            gap: 0.375rem;
+        }
+
+        .stat-change.up {
+            color: var(--secondary);
+        }
+
+        .stat-change.down {
+            color: var(--danger);
+        }
+
+        /* الجداول */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            font-size: 0.9375rem;
+            min-width: 800px;
+        }
+
+        .table th {
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+            font-weight: 600;
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--gray-lighter);
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-lighter);
+            color: var(--dark);
+            vertical-align: middle;
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr:hover td {
+            background-color: var(--primary-light);
+        }
+
+        .table-striped tbody tr:nth-child(odd) {
+            background-color: var(--gray-lightest);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: var(--primary-light);
+        }
+
+        .table-bordered {
+            border: 1px solid var(--gray-lighter);
+        }
+
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid var(--gray-lighter);
+        }
+
+        .table-sm th,
+        .table-sm td {
+            padding: 0.5rem;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .table-img {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 2px solid var(--gray-lighter);
+        }
+
+        .table-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .table-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-user-name {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.125rem;
+        }
+
+        .table-user-email {
+            font-size: 0.8125rem;
+            color: var(--gray);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+        }
+
+        .status-dot.active {
+            background-color: var(--secondary);
+        }
+
+        .status-dot.inactive {
+            background-color: var(--danger);
+        }
+
+        .status-dot.pending {
+            background-color: var(--accent);
+        }
+
+        .status-dot.warning {
+            background-color: var(--accent);
+        }
+
+        .status-dot.info {
+            background-color: var(--primary);
+        }
+
+        /* النماذج */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9375rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-lighter);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+        .form-control-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .form-control-lg {
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: left 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1rem 1rem;
+            padding-left: 2.5rem;
+        }
+
+        .form-text {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.8125rem;
+            color: var(--gray);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input {
+            width: 1rem;
+            height: 1rem;
+            margin-top: 0;
+        }
+
+        .form-check-label {
+            font-size: 0.9375rem;
+            color: var(--dark);
+        }
+
+        .form-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--gray-lighter);
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .input-group-prepend,
+        .input-group-append {
+            display: flex;
+        }
+
+        .input-group-text {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.9375rem;
+            font-weight: 400;
+            color: var(--dark);
+            background-color: var(--gray-lightest);
+            border: 1px solid var(--gray-lighter);
+            white-space: nowrap;
+        }
+
+        .input-group-prepend .input-group-text {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+        }
+
+        .input-group-append .input-group-text {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left: none;
+        }
+
+        .input-group .form-control:not(:first-child) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left: none;
+        }
+
+        .input-group .form-control:not(:last-child) {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+        }
+
+        /* العناصر التفاعلية */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            margin-top: 0.5rem;
+            border: 1px solid var(--gray-lighter);
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0;
+        }
+
+        .dropdown-header {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.8125rem;
+            color: var(--gray);
+            border-bottom: 1px solid var(--gray-lighter);
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid var(--gray-lighter);
+            color: var(--dark);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-lighter);
+            margin: 0.5rem 0;
+        }
+
+        /* التبويبات */
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-lighter);
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-size: 0.9375rem;
+            position: relative;
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .nav-tab.disabled {
+            color: var(--gray-light);
+            pointer-events: none;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* التنبيهات */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            position: relative;
+            border-left: 4px solid transparent;
+        }
+
+        .alert-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: inherit;
+        }
+
+        .alert-text {
+            font-size: 0.9375rem;
+            color: inherit;
+        }
+
+        .alert-close {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: inherit;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: var(--transition);
+            line-height: 1;
+        }
+
+        .alert-close:hover {
+            opacity: 1;
+        }
+
+        .alert-primary {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .alert-secondary {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+            border-left-color: var(--secondary);
+        }
+
+        .alert-accent {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .alert-danger {
+            background-color: var(--danger-light);
+            color: var(--danger);
+            border-left-color: var(--danger);
+        }
+
+        .alert-success {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+            border-left-color: var(--secondary);
+        }
+
+        .alert-warning {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .alert-info {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        /* التقدم */
+        .progress {
+            height: 8px;
+            background-color: var(--gray-lightest);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: var(--radius-full);
+            transition: width 0.6s ease;
+        }
+
+        .progress-sm {
+            height: 4px;
+        }
+
+        .progress-lg {
+            height: 12px;
+        }
+
+        .progress-primary .progress-bar {
+            background-color: var(--primary);
+        }
+
+        .progress-secondary .progress-bar {
+            background-color: var(--secondary);
+        }
+
+        .progress-accent .progress-bar {
+            background-color: var(--accent);
+        }
+
+        .progress-danger .progress-bar {
+            background-color: var(--danger);
+        }
+
+        .progress-success .progress-bar {
+            background-color: var(--secondary);
+        }
+
+        .progress-warning .progress-bar {
+            background-color: var(--accent);
+        }
+
+        .progress-info .progress-bar {
+            background-color: var(--primary);
+        }
+
+        /* الباجنات */
+        .pagination {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-item {
+            display: flex;
+        }
+
+        .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background-color: var(--gray-lightest);
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .page-link:hover {
+            background-color: var(--gray-lighter);
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .page-item.disabled .page-link {
+            background-color: var(--gray-lightest);
+            color: var(--gray-light);
+            pointer-events: none;
+        }
+
+        /* الملف الشخصي */
+        .employee-profile {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+        }
+
+        .profile-sidebar {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: calc(var(--topbar-height) + 1.5rem);
+            height: fit-content;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--gray-lightest);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .profile-title {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .profile-details {
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-lighter);
+            font-size: 0.9375rem;
+        }
+
+        .profile-detail:first-child {
+            padding-top: 0;
+        }
+
+        .profile-detail:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--gray);
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .profile-skills {
+            margin-top: 1.5rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9375rem;
+            color: var(--dark);
+        }
+
+        .skill-bar {
+            height: 6px;
+            background-color: var(--gray-lightest);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: var(--radius-full);
+        }
+
+        .profile-content {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-lighter);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-tab {
+            padding: 0.875rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-size: 0.9375rem;
+        }
+
+        .profile-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* الخط الزمني */
+        .timeline {
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 7px;
+            height: 100%;
+            width: 2px;
+            background-color: var(--gray-lighter);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-full);
+            background-color: var(--primary);
+            border: 3px solid var(--white);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .timeline-text {
+            color: var(--gray);
+            font-size: 0.9375rem;
+        }
+
+        /* التقويم */
+        .calendar {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background-color: var(--gray-lightest);
+            border-bottom: 1px solid var(--gray-lighter);
+        }
+
+        .calendar-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .calendar-nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border: 1px solid var(--gray-lighter);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-nav-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background-color: var(--gray-lightest);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .calendar-weekday {
+            padding: 0.875rem;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day {
+            padding: 0.75rem;
+            text-align: right;
+            border-bottom: 1px solid var(--gray-lighter);
+            border-left: 1px solid var(--gray-lighter);
+            min-height: 100px;
+            position: relative;
+        }
+
+        .calendar-day:last-child {
+            border-left: none;
+        }
+
+        .day-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .day-today .day-number {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .day-event {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: var(--radius);
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .day-event:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .day-event.holiday {
+            background-color: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .day-event.holiday:hover {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        .day-event.meeting {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .day-event.meeting:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .day-event.birthday {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .day-event.birthday:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .day-other-month {
+            background-color: var(--gray-lightest);
+            color: var(--gray-light);
+        }
+
+        /* الرسوم البيانية */
+        .chart-container {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .legend-color.primary {
+            background-color: var(--primary);
+        }
+
+        .legend-color.secondary {
+            background-color: var(--secondary);
+        }
+
+        .legend-color.accent {
+            background-color: var(--accent);
+        }
+
+        .legend-color.danger {
+            background-color: var(--danger);
+        }
+
+        .legend-color.success {
+            background-color: var(--secondary);
+        }
+
+        .legend-color.warning {
+            background-color: var(--accent);
+        }
+
+        .legend-color.info {
+            background-color: var(--primary);
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-lightest);
+            border-radius: var(--radius);
+            color: var(--gray);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .chart-placeholder i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* المودال */
+        .modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1050;
+            display: none;
+            overflow: hidden;
+            outline: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.15s linear;
+        }
+
+        .modal.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .modal-dialog {
+            position: relative;
+            width: auto;
+            margin: 1.75rem auto;
+            max-width: 800px;
+            transition: transform 0.3s ease-out;
+            transform: translateY(-50px);
+        }
+
+        .modal.show .modal-dialog {
+            transform: translateY(0);
+        }
+
+        .modal-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            background-color: var(--white);
+            background-clip: padding-box;
+            border: none;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            outline: 0;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-lighter);
+            border-top-right-radius: var(--radius);
+            border-top-left-radius: var(--radius);
+        }
+
+        .modal-title {
+            margin-bottom: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            padding: 0;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--gray);
+            opacity: 0.7;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+            color: var(--danger);
+        }
+
+        .modal-body {
+            position: relative;
+            flex: 1 1 auto;
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-lighter);
+            border-bottom-right-radius: var(--radius);
+            border-bottom-left-radius: var(--radius);
+            gap: 0.75rem;
+        }
+
+        .modal-lg {
+            max-width: 1000px;
+        }
+
+        .modal-sm {
+            max-width: 500px;
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-lighter);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.875rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-size: 0.9375rem;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab.disabled {
+            color: var(--gray-light);
+            pointer-events: none;
+        }
+
+        /* الأكوارديون */
+        .accordion {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--gray-lighter);
+            background-color: var(--white);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            padding: 1.25rem 1.5rem;
+            background-color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: var(--gray-lightest);
+        }
+
+        .accordion-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0;
+        }
+
+        .accordion-icon {
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 1000px;
+        }
+
+        /* البطاقات المتداخلة */
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* الإخطارات */
+        .notification {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1100;
+            min-width: 300px;
+            max-width: 400px;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+            margin-top: 0.125rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+
+        .notification-text {
+            font-size: 0.9375rem;
+            color: var(--gray);
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--gray);
+            opacity: 0.7;
+            cursor: pointer;
+            transition: var(--transition);
+            line-height: 1;
+        }
+
+        .notification-close:hover {
+            opacity: 1;
+            color: var(--danger);
+        }
+
+        .notification-success {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .notification-success .notification-icon {
+            color: var(--secondary);
+        }
+
+        .notification-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .notification-error .notification-icon {
+            color: var(--danger);
+        }
+
+        .notification-warning {
+            border-left: 4px solid var(--accent);
+        }
+
+        .notification-warning .notification-icon {
+            color: var(--accent);
+        }
+
+        .notification-info {
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification-info .notification-icon {
+            color: var(--primary);
+        }
+
+        /* التحميل */
+        .loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray-lightest);
+            border-top: 4px solid var(--primary);
+            border-radius: var(--radius-full);
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-sm {
+            width: 20px;
+            height: 20px;
+            border-width: 2px;
+        }
+
+        .loader-lg {
+            width: 60px;
+            height: 60px;
+            border-width: 6px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* التجاوب */
+        @media (max-width: 1399.98px) {
+            .sidebar {
+                width: 260px;
+            }
+            .main-content {
+                margin-right: 260px;
+            }
+        }
+
+        @media (max-width: 1199.98px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-right: 240px;
+            }
+            .employee-profile {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                right: -280px;
+            }
+            .sidebar.active {
+                right: 0;
+            }
+            .main-content {
+                margin-right: 0;
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .employee-profile {
+                grid-template-columns: 1fr;
+            }
+            .profile-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .search-bar {
+                display: none;
+            }
+            .topbar-right {
+                gap: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .content {
+                padding: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .table-actions {
+                flex-direction: column;
+                gap: 0.375rem;
+            }
+            .page-actions {
+                width: 100%;
+            }
+            .page-actions .btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        /* تأثيرات الحركة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(20px); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .animate-fadeOut {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        /* تأثيرات خاصة */
+        .highlight {
+            position: relative;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius);
+            z-index: -1;
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            border-radius: var(--radius-full);
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* تأثيرات الظهور */
+        [data-aos] {
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        [data-aos].aos-animate {
+            opacity: 1;
+            transform: none;
+        }
+
+        [data-aos="fade-up"] {
+            transform: translateY(20px);
+        }
+
+        [data-aos="fade-down"] {
+            transform: translateY(-20px);
+        }
+
+        [data-aos="fade-right"] {
+            transform: translateX(-20px);
+        }
+
+        [data-aos="fade-left"] {
+            transform: translateX(20px);
+        }
+
+        [data-aos="zoom-in"] {
+            transform: scale(0.9);
+        }
+
+        [data-aos="zoom-out"] {
+            transform: scale(1.1);
+        }
+
+        [data-aos="flip-up"] {
+            transform: perspective(1000px) rotateX(-30deg);
+        }
+
+        [data-aos="flip-down"] {
+            transform: perspective(1000px) rotateX(30deg);
+        }
+
+        [data-aos="flip-right"] {
+            transform: perspective(1000px) rotateY(-30deg);
+        }
+
+        [data-aos="flip-left"] {
+            transform: perspective(1000px) rotateY(30deg);
+        }
+
+        /* تأثيرات التحميل */
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--gray-lightest);
+            border-radius: var(--radius);
+        }
+
+        .skeleton::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.2) 20%,
+                rgba(255, 255, 255, 0.5) 60%,
+                rgba(255, 255, 255, 0)
+            );
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* الطباعة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-area, .print-area * {
+                visibility: visible;
+            }
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        #addEmployeeModal {
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-users-cog logo-icon"></i>
+                    <div class="logo-text">
+                        <span>نظام الموظفين</span>
+                        <span class="logo-subtext">الإصدار 2.0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-title">القائمة الرئيسية</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="#" class="menu-link active">
+                            <i class="fas fa-tachometer-alt menu-icon"></i>
+                            <span class="menu-text">لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-users menu-icon"></i>
+                            <span class="menu-text">الموظفون</span>
+                            <span class="menu-badge">24</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-user-tie menu-icon"></i>
+                            <span class="menu-text">الإدارات</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-calendar-alt menu-icon"></i>
+                            <span class="menu-text">الحضور والانصراف</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-file-invoice-dollar menu-icon"></i>
+                            <span class="menu-text">الرواتب</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-chart-line menu-icon"></i>
+                            <span class="menu-text">التقارير</span>
+                        </a>
+                    </li>
+                    <li class="menu-item has-submenu">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-tasks menu-icon"></i>
+                            <span class="menu-text">المهام</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <a href="#" class="submenu-link">قائمة المهام</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#" class="submenu-link">إنشاء مهمة</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#" class="submenu-link">تقييم الأداء</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="menu-title">الإعدادات</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-cog menu-icon"></i>
+                            <span class="menu-text">الإعدادات العامة</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-bell menu-icon"></i>
+                            <span class="menu-text">الإشعارات</span>
+                            <span class="menu-badge">5</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-user-shield menu-icon"></i>
+                            <span class="menu-text">الصلاحيات</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-question-circle menu-icon"></i>
+                            <span class="menu-text">المساعدة</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <button class="sidebar-collapse-btn">
+                    <i class="fas fa-chevron-right"></i> طي القائمة
+                </button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- شريط التنقل العلوي -->
+            <header class="topbar">
+                <div class="topbar-container">
+                    <div class="topbar-left">
+                        <button class="mobile-menu-btn" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="search-bar">
+                            <input type="text" class="search-input" placeholder="ابحث هنا...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                    <div class="topbar-right">
+                        <div class="topbar-icons">
+                            <div class="topbar-icon">
+                                <i class="fas fa-envelope"></i>
+                                <span class="notification-badge">5</span>
+                            </div>
+                            <div class="topbar-icon">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">3</span>
+                            </div>
+                            <div class="topbar-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                        </div>
+                        <div class="user-profile dropdown">
+                            <div class="dropdown-toggle">
+                                <div class="user-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="صورة المستخدم">
+                                </div>
+                                <div class="user-info">
+                                    <div class="user-name">أحمد محمد</div>
+                                    <div class="user-role">مدير النظام</div>
+                                </div>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-header">حساب المستخدم</div>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user"></i> الملف الشخصي
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-cog"></i> الإعدادات
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- المحتوى -->
+            <div class="content">
+                <!-- رأس الصفحة -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">لوحة التحكم</h1>
+                        <p class="page-subtitle">نظرة عامة على النظام والاحصائيات</p>
+                        <div class="breadcrumb">
+                            <div class="breadcrumb-item">
+                                <a href="#"><i class="fas fa-home"></i> الرئيسية</a>
+                            </div>
+                            <div class="breadcrumb-divider">
+                                <i class="fas fa-chevron-left"></i>
+                            </div>
+                            <div class="breadcrumb-item active">لوحة التحكم</div>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> إضافة موظف
+                        </button>
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-file-export"></i> تصدير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- التنبيهات -->
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle alert-icon"></i>
+                    <div class="alert-content">
+                        <div class="alert-title">تحديث النظام</div>
+                        <p class="alert-text">يتوفر تحديث جديد للنظام، يرجى التحديث لأخر إصدار للحصول على الميزات الجديدة.</p>
+                    </div>
+                    <button class="alert-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- الإحصائيات -->
+                <div class="stats-grid">
+                    <div class="stat-card primary" data-aos="fade-up" data-aos-delay="0">
+                        <i class="fas fa-users stat-icon"></i>
+                        <div class="stat-content">
+                            <div class="stat-title">إجمالي الموظفين</div>
+                            <div class="stat-value">142</div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i> 12% عن الشهر الماضي
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card success" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-user-check stat-icon"></i>
+                        <div class="stat-content">
+                            <div class="stat-title">موظفون نشطون</div>
+                            <div class="stat-value">128</div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i> 5% عن الشهر الماضي
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card warning" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-clock stat-icon"></i>
+                        <div class="stat-content">
+                            <div class="stat-title">في إجازة</div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-change down">
+                                <i class="fas fa-arrow-down"></i> 2% عن الشهر الماضي
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card danger" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-user-slash stat-icon"></i>
+                        <div class="stat-content">
+                            <div class="stat-title">موظفون غير نشطين</div>
+                            <div class="stat-value">6</div>
+                            <div class="stat-change down">
+                                <i class="fas fa-arrow-down"></i> 1% عن الشهر الماضي
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الجداول والرسوم البيانية -->
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card" data-aos="fade-up">
+                            <div class="card-header">
+                                <h3 class="card-title">آخر الموظفين المضافين</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-filter"></i> تصفية
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i> عرض الكل
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>الموظف</th>
+                                                <th>الإدارة</th>
+                                                <th>الوظيفة</th>
+                                                <th>الحالة</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">أحمد محمد</div>
+                                                            <div class="table-user-email">ahmed@example.com</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التطوير</td>
+                                                <td>مطور ويب</td>
+                                                <td>
+                                                    <span class="status">
+                                                        <span class="status-dot active"></span>
+                                                        نشط
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="table-actions">
+                                                        <button class="btn btn-sm btn-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/women/2.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">سارة عبدالله</div>
+                                                            <div class="table-user-email">sara@example.com</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التصميم</td>
+                                                <td>مصممة جرافيك</td>
+                                                <td>
+                                                    <span class="status">
+                                                        <span class="status-dot active"></span>
+                                                        نشط
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="table-actions">
+                                                        <button class="btn btn-sm btn-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/3.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">خالد سعيد</div>
+                                                            <div class="table-user-email">khaled@example.com</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>المبيعات</td>
+                                                <td>مندوب مبيعات</td>
+                                                <td>
+                                                    <span class="status">
+                                                        <span class="status-dot inactive"></span>
+                                                        غير نشط
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="table-actions">
+                                                        <button class="btn btn-sm btn-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/women/4.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">نورا أحمد</div>
+                                                            <div class="table-user-email">nora@example.com</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التسويق</td>
+                                                <td>مسؤولة تسويق</td>
+                                                <td>
+                                                    <span class="status">
+                                                        <span class="status-dot active"></span>
+                                                        نشط
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="table-actions">
+                                                        <button class="btn btn-sm btn-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/5.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">محمد علي</div>
+                                                            <div class="table-user-email">mohamed@example.com</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>الدعم الفني</td>
+                                                <td>فني دعم</td>
+                                                <td>
+                                                    <span class="status">
+                                                        <span class="status-dot pending"></span>
+                                                        في إجازة
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="table-actions">
+                                                        <button class="btn btn-sm btn-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="pagination">
+                                    <div class="page-item disabled">
+                                        <a class="page-link" href="#">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </div>
+                                    <div class="page-item active">
+                                        <a class="page-link" href="#">1</a>
+                                    </div>
+                                    <div class="page-item">
+                                        <a class="page-link" href="#">2</a>
+                                    </div>
+                                    <div class="page-item">
+                                        <a class="page-link" href="#">3</a>
+                                    </div>
+                                    <div class="page-item">
+                                        <a class="page-link" href="#">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <small>عرض 1 إلى 5 من 24 مدخلات</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="card-header">
+                                <h3 class="card-title">توزيع الموظفين حسب الإدارات</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <p>رسم بياني لتوزيع الموظفين حسب الإدارات</p>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item">
+                                            <span class="legend-color primary"></span>
+                                            <span>التطوير</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-color secondary"></span>
+                                            <span>التصميم</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-color accent"></span>
+                                            <span>المبيعات</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-color danger"></span>
+                                            <span>التسويق</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card-header">
+                                <h3 class="card-title">حالة الموظفين</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <p>رسم بياني لحالة الموظفين</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الملف الشخصي للموظف -->
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3 class="card-title">الملف الشخصي للموظف</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-print"></i> طباعة
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="employee-profile">
+                            <div class="profile-sidebar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="profile-img" alt="صورة الموظف">
+                                <h3 class="profile-name">أحمد محمد</h3>
+                                <p class="profile-title">مدير تطوير البرمجيات</p>
+                                <div class="profile-details">
+                                    <div class="profile-detail">
+                                        <span class="detail-label">رقم الموظف:</span>
+                                        <span class="detail-value">EMP-001</span>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span class="detail-label">تاريخ التعيين:</span>
+                                        <span class="detail-value">15/03/2018</span>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span class="detail-label">القسم:</span>
+                                        <span class="detail-value">التطوير</span>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span class="detail-label">الحالة:</span>
+                                        <span class="detail-value">
+                                            <span class="badge badge-success">نشط</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-block">
+                                    <i class="fas fa-envelope"></i> إرسال رسالة
+                                </button>
+                                <button class="btn btn-outline-primary btn-block mt-2">
+                                    <i class="fas fa-file-pdf"></i> تحميل السيرة الذاتية
+                                </button>
+                            </div>
+                            <div class="profile-content">
+                                <div class="profile-tabs">
+                                    <div class="profile-tab active" data-tab="info">المعلومات الشخصية</div>
+                                    <div class="profile-tab" data-tab="experience">الخبرة</div>
+                                    <div class="profile-tab" data-tab="documents">المستندات</div>
+                                    <div class="profile-tab" data-tab="skills">المهارات</div>
+                                </div>
+                                <div class="tab-content active" id="info">
+                                    <form>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">الاسم الأول</label>
+                                                <input type="text" class="form-control" value="أحمد">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">اسم العائلة</label>
+                                                <input type="text" class="form-control" value="محمد">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">البريد الإلكتروني</label>
+                                                <input type="email" class="form-control" value="ahmed@example.com">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">رقم الهاتف</label>
+                                                <input type="tel" class="form-control" value="+966501234567">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">تاريخ الميلاد</label>
+                                                <input type="date" class="form-control" value="1985-05-15">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">الجنس</label>
+                                                <select class="form-control">
+                                                    <option value="male" selected>ذكر</option>
+                                                    <option value="female">أنثى</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">الحالة الاجتماعية</label>
+                                                <select class="form-control">
+                                                    <option value="single">أعزب</option>
+                                                    <option value="married" selected>متزوج</option>
+                                                    <option value="divorced">مطلق</option>
+                                                    <option value="widowed">أرمل</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">الجنسية</label>
+                                                <select class="form-control">
+                                                    <option value="saudi" selected>سعودي</option>
+                                                    <option value="egyptian">مصري</option>
+                                                    <option value="syrian">سوري</option>
+                                                    <option value="jordanian">أردني</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">العنوان</label>
+                                            <textarea class="form-control" rows="3">الرياض، حي النخيل، شارع الملك فهد</textarea>
+                                        </div>
+                                        <div class="form-footer">
+                                            <button type="button" class="btn btn-primary">
+                                                <i class="fas fa-save"></i> حفظ التغييرات
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary">
+                                                <i class="fas fa-times"></i> إلغاء
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="tab-content" id="experience">
+                                    <div class="timeline">
+                                        <div class="timeline-item">
+                                            <div class="timeline-date">2020 - الحاضر</div>
+                                            <h4 class="timeline-title">مدير تطوير البرمجيات</h4>
+                                            <p class="timeline-text">شركة التقنية المتقدمة، الرياض</p>
+                                            <p class="timeline-text">قيادة فريق تطوير مكون من 12 مطور، إدارة مشاريع التطوير، وضع استراتيجيات التطوير الفني.</p>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-date">2016 - 2020</div>
+                                            <h4 class="timeline-title">مطور ويب أول</h4>
+                                            <p class="timeline-text">شركة الحلول الرقمية، جدة</p>
+                                            <p class="timeline-text">تطوير تطبيقات الويب باستخدام تقنيات حديثة مثل React وNode.js، تدريب المطورين الجدد.</p>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-date">2013 - 2016</div>
+                                            <h4 class="timeline-title">مطور ويب</h4>
+                                            <p class="timeline-text">شركة إنترنت السعودية، الرياض</p>
+                                            <p class="timeline-text">تطوير واجهات المستخدم، صيانة مواقع الويب، تحسين أداء التطبيقات.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-content" id="documents">
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>اسم المستند</th>
+                                                    <th>النوع</th>
+                                                    <th>تاريخ الرفع</th>
+                                                    <th>الحجم</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>الهوية الوطنية</td>
+                                                    <td>هوية</td>
+                                                    <td>15/03/2018</td>
+                                                    <td>2.4 MB</td>
+                                                    <td>
+                                                        <div class="table-actions">
+                                                            <button class="btn btn-sm btn-primary">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                            <button class="btn btn-sm btn-success">
+                                                                <i class="fas fa-eye"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>السيرة الذاتية</td>
+                                                    <td>سيرة ذاتية</td>
+                                                    <td>10/03/2018</td>
+                                                    <td>1.8 MB</td>
+                                                    <td>
+                                                        <div class="table-actions">
+                                                            <button class="btn btn-sm btn-primary">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                            <button class="btn btn-sm btn-success">
+                                                                <i class="fas fa-eye"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>شهادة المؤهل</td>
+                                                    <td>شهادة</td>
+                                                    <td>05/03/2018</td>
+                                                    <td>3.2 MB</td>
+                                                    <td>
+                                                        <div class="table-actions">
+                                                            <button class="btn btn-sm btn-primary">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                            <button class="btn btn-sm btn-success">
+                                                                <i class="fas fa-eye"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>عقد العمل</td>
+                                                    <td>عقد</td>
+                                                    <td>01/03/2018</td>
+                                                    <td>1.5 MB</td>
+                                                    <td>
+                                                        <div class="table-actions">
+                                                            <button class="btn btn-sm btn-primary">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                            <button class="btn btn-sm btn-success">
+                                                                <i class="fas fa-eye"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="form-footer">
+                                        <button type="button" class="btn btn-primary">
+                                            <i class="fas fa-plus"></i> إضافة مستند
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="tab-content" id="skills">
+                                    <div class="profile-skills">
+                                        <div class="skill-item">
+                                            <div class="skill-name">
+                                                <span>تطوير الويب</span>
+                                                <span>90%</span>
+                                            </div>
+                                            <div class="skill-bar">
+                                                <div class="skill-progress" style="width: 90%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name">
+                                                <span>قواعد البيانات</span>
+                                                <span>85%</span>
+                                            </div>
+                                            <div class="skill-bar">
+                                                <div class="skill-progress" style="width: 85%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name">
+                                                <span>إدارة المشاريع</span>
+                                                <span>80%</span>
+                                            </div>
+                                            <div class="skill-bar">
+                                                <div class="skill-progress" style="width: 80%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name">
+                                                <span>التواصل</span>
+                                                <span>75%</span>
+                                            </div>
+                                            <div class="skill-bar">
+                                                <div class="skill-progress" style="width: 75%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name">
+                                                <span>القيادة</span>
+                                                <span>70%</span>
+                                            </div>
+                                            <div class="skill-bar">
+                                                <div class="skill-progress" style="width: 70%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-footer">
+                                        <button type="button" class="btn btn-primary">
+                                            <i class="fas fa-plus"></i> إضافة مهارة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التقويم والأنشطة -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card" data-aos="fade-up">
+                            <div class="card-header">
+                                <h3 class="card-title">تقويم الموظفين</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-plus"></i> إضافة حدث
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="calendar">
+                                    <div class="calendar-header">
+                                        <h4 class="calendar-title">يونيو 2023</h4>
+                                        <div class="calendar-nav">
+                                            <button class="calendar-nav-btn">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                            <button class="calendar-nav-btn">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="calendar-weekdays">
+                                        <div class="calendar-weekday">الأحد</div>
+                                        <div class="calendar-weekday">الاثنين</div>
+                                        <div class="calendar-weekday">الثلاثاء</div>
+                                        <div class="calendar-weekday">الأربعاء</div>
+                                        <div class="calendar-weekday">الخميس</div>
+                                        <div class="calendar-weekday">الجمعة</div>
+                                        <div class="calendar-weekday">السبت</div>
+                                    </div>
+                                    <div class="calendar-days">
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">28</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">29</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">30</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">31</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">1</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">2</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">3</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">4</div>
+                                            <div class="day-event meeting">اجتماع فريق</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">5</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">6</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">7</div>
+                                            <div class="day-event holiday">إجازة رسمية</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">8</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">9</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">10</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">11</div>
+                                            <div class="day-event">تقييم أداء</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">12</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">13</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">14</div>
+                                            <div class="day-event birthday">عيد ميلاد</div>
+                                        </div>
+                                        <div class="calendar-day day-today">
+                                            <div class="day-number">15</div>
+                                            <div class="day-event meeting">اجتماع إداري</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">16</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">17</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">18</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">19</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">20</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">21</div>
+                                            <div class="day-event">يوم تدريبي</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">22</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">23</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">24</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">25</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">26</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">27</div>
+                                            <div class="day-event">توزيع رواتب</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">28</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">29</div>
+                                        </div>
+                                        <div class="calendar-day">
+                                            <div class="day-number">30</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">1</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">2</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">3</div>
+                                        </div>
+                                        <div class="calendar-day day-other-month">
+                                            <div class="day-number">4</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="card-header">
+                                <h3 class="card-title">آخر الأنشطة</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">اليوم، 10:45 ص</div>
+                                        <h4 class="timeline-title">تم تحديث معلومات الموظف</h4>
+                                        <p class="timeline-text">قام أحمد محمد بتحديث معلوماته الشخصية في الملف الشخصي</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">بالأمس، 3:30 م</div>
+                                        <h4 class="timeline-title">طلب إجازة جديد</h4>
+                                        <p class="timeline-text">قدمت سارة عبدالله طلب إجازة لمدة 3 أيام ابتداءً من 20/06/2023</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">بالأمس، 9:15 ص</div>
+                                        <h4 class="timeline-title">تسجيل حضور</h4>
+                                        <p class="timeline-text">سجل خالد سعيد حضوره في الساعة 9:15 صباحًا</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">25/06/2023، 5:00 م</div>
+                                        <h4 class="timeline-title">مهمة مكتملة</h4>
+                                        <p class="timeline-text">أكمل محمد علي المهمة المخصصة له "تطوير واجهة المستخدم"</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">24/06/2023، 11:30 ص</div>
+                                        <h4 class="timeline-title">اجتماع فريق</h4>
+                                        <p class="timeline-text">عقد فريق التطوير اجتماعًا أسبوعيًا لمناقشة تقدم المشاريع</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card-header">
+                                <h3 class="card-title">أعلى الموظفين أداءً</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>الموظف</th>
+                                                <th>الإدارة</th>
+                                                <th>الأداء</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">أحمد محمد</div>
+                                                            <div class="table-user-email">التطوير</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التطوير</td>
+                                                <td>
+                                                    <div class="progress progress-sm">
+                                                        <div class="progress-bar" style="width: 95%;"></div>
+                                                    </div>
+                                                    <small>95%</small>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/women/2.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">سارة عبدالله</div>
+                                                            <div class="table-user-email">التصميم</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التصميم</td>
+                                                <td>
+                                                    <div class="progress progress-sm">
+                                                        <div class="progress-bar" style="width: 90%;"></div>
+                                                    </div>
+                                                    <small>90%</small>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/3.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">خالد سعيد</div>
+                                                            <div class="table-user-email">المبيعات</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>المبيعات</td>
+                                                <td>
+                                                    <div class="progress progress-sm">
+                                                        <div class="progress-bar" style="width: 88%;"></div>
+                                                    </div>
+                                                    <small>88%</small>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/women/4.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">نورا أحمد</div>
+                                                            <div class="table-user-email">التسويق</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>التسويق</td>
+                                                <td>
+                                                    <div class="progress progress-sm">
+                                                        <div class="progress-bar" style="width: 85%;"></div>
+                                                    </div>
+                                                    <small>85%</small>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>
+                                                    <div class="table-user">
+                                                        <img src="https://randomuser.me/api/portraits/men/5.jpg" class="table-img" alt="صورة الموظف">
+                                                        <div class="table-user-info">
+                                                            <div class="table-user-name">محمد علي</div>
+                                                            <div class="table-user-email">الدعم الفني</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>الدعم الفني</td>
+                                                <td>
+                                                    <div class="progress progress-sm">
+                                                        <div class="progress-bar" style="width: 82%;"></div>
+                                                    </div>
+                                                    <small>82%</small>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المهام -->
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3 class="card-title">آخر المهام</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> إضافة مهمة
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>اسم المهمة</th>
+                                        <th>المسؤول</th>
+                                        <th>تاريخ البدء</th>
+                                        <th>تاريخ الانتهاء</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>تطوير لوحة التحكم</td>
+                                        <td>
+                                            <div class="table-user">
+                                                <img src="https://randomuser.me/api/portraits/men/1.jpg" class="table-img" alt="صورة الموظف">
+                                                <div class="table-user-info">
+                                                    <div class="table-user-name">أحمد محمد</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>01/06/2023</td>
+                                        <td>15/06/2023</td>
+                                        <td>
+                                            <span class="badge badge-success">مكتمل</span>
+                                        </td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-success">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>تصميم واجهة المستخدم</td>
+                                        <td>
+                                            <div class="table-user">
+                                                <img src="https://randomuser.me/api/portraits/women/2.jpg" class="table-img" alt="صورة الموظف">
+                                                <div class="table-user-info">
+                                                    <div class="table-user-name">سارة عبدالله</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>05/06/2023</td>
+                                        <td>20/06/2023</td>
+                                        <td>
+                                            <span class="badge badge-primary">قيد التنفيذ</span>
+                                        </td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-success">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>تقرير المبيعات</td>
+                                        <td>
+                                            <div class="table-user">
+                                                <img src="https://randomuser.me/api/portraits/men/3.jpg" class="table-img" alt="صورة الموظف">
+                                                <div class="table-user-info">
+                                                    <div class="table-user-name">خالد سعيد</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>10/06/2023</td>
+                                        <td>25/06/2023</td>
+                                        <td>
+                                            <span class="badge badge-primary">قيد التنفيذ</span>
+                                        </td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-success">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>حملة تسويقية</td>
+                                        <td>
+                                            <div class="table-user">
+                                                <img src="https://randomuser.me/api/portraits/women/4.jpg" class="table-img" alt="صورة الموظف">
+                                                <div class="table-user-info">
+                                                    <div class="table-user-name">نورا أحمد</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>15/06/2023</td>
+                                        <td>30/06/2023</td>
+                                        <td>
+                                            <span class="badge badge-warning">معلق</span>
+                                        </td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-success">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>صيانة الخوادم</td>
+                                        <td>
+                                            <div class="table-user">
+                                                <img src="https://randomuser.me/api/portraits/men/5.jpg" class="table-img" alt="صورة الموظف">
+                                                <div class="table-user-info">
+                                                    <div class="table-user-name">محمد علي</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>20/06/2023</td>
+                                        <td>05/07/2023</td>
+                                        <td>
+                                            <span class="badge badge-danger">متأخر</span>
+                                        </td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-success">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- مودال إضافة موظف -->
+    <div class="modal" id="addEmployeeModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة موظف جديد</h5>
+                    <button class="modal-close" data-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">الاسم الأول</label>
+                                <input type="text" class="form-control" placeholder="أدخل الاسم الأول">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">اسم العائلة</label>
+                                <input type="text" class="form-control" placeholder="أدخل اسم العائلة">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" placeholder="أدخل البريد الإلكتروني">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" placeholder="أدخل رقم الهاتف">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">تاريخ الميلاد</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">الجنس</label>
+                                <select class="form-control">
+                                    <option value="">اختر الجنس</option>
+                                    <option value="male">ذكر</option>
+                                    <option value="female">أنثى</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">الإدارة</label>
+                                <select class="form-control">
+                                    <option value="">اختر الإدارة</option>
+                                    <option value="development">التطوير</option>
+                                    <option value="design">التصميم</option>
+                                    <option value="marketing">التسويق</option>
+                                    <option value="sales">المبيعات</option>
+                                    <option value="support">الدعم الفني</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">الوظيفة</label>
+                                <select class="form-control">
+                                    <option value="">اختر الوظيفة</option>
+                                    <option value="developer">مطور</option>
+                                    <option value="designer">مصمم</option>
+                                    <option value="marketer">مسؤول تسويق</option>
+                                    <option value="sales">مندوب مبيعات</option>
+                                    <option value="support">فني دعم</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">العنوان</label>
+                            <textarea class="form-control" rows="3" placeholder="أدخل العنوان الكامل"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">صورة الموظف</label>
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" id="employeeImage">
+                                <label class="custom-file-label" for="employeeImage">اختر صورة</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary">حفظ الموظف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الإخطارات -->
+    <div class="notification notification-success" id="successNotification">
+        <i class="fas fa-check-circle notification-icon"></i>
+        <div class="notification-content">
+            <div class="notification-title">تم بنجاح</div>
+            <p class="notification-text">تم حفظ البيانات بنجاح</p>
+        </div>
+        <button class="notification-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // نظام إدارة الموظفين - JavaScript الكامل
+        document.addEventListener('DOMContentLoaded', function() {
+            // ======================
+            // إدارة القائمة الجانبية
+            // ======================
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapseBtn = document.querySelector('.sidebar-collapse-btn');
+            
+            // تبديل القائمة الجانبية للجوال
+            if (mobileMenuBtn && sidebar) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = sidebar.classList.contains('active') ? 
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // طي القائمة الجانبية
+            if (sidebarCollapseBtn) {
+                sidebarCollapseBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('collapsed');
+                    sidebarCollapseBtn.innerHTML = sidebar.classList.contains('collapsed') ? 
+                        '<i class="fas fa-chevron-left"></i> عرض القائمة' : '<i class="fas fa-chevron-right"></i> طي القائمة';
+                });
+            }
+            
+            // إدارة القوائم الفرعية
+            const menuItemsWithSubmenu = document.querySelectorAll('.menu-item.has-submenu');
+            menuItemsWithSubmenu.forEach(item => {
+                const menuLink = item.querySelector('.menu-link');
+                const submenu = item.querySelector('.submenu');
+                
+                menuLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const parentMenu = this.closest('.menu-item');
+                    parentMenu.classList.toggle('active');
+                    
+                    if (submenu) {
+                        if (parentMenu.classList.contains('active')) {
+                            submenu.classList.add('show');
+                        } else {
+                            submenu.classList.remove('show');
+                        }
+                    }
+                });
+            });
+            
+            // ======================
+            // إدارة القوائم المنسدلة
+            // ======================
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const dropdownMenu = this.nextElementSibling;
+                    
+                    // إغلاق جميع القوائم المنسدلة الأخرى
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                        if (menu !== dropdownMenu) {
+                            menu.classList.remove('show');
+                        }
+                    });
+                    
+                    // تبديل القائمة الحالية
+                    if (dropdownMenu) {
+                        dropdownMenu.classList.toggle('show');
+                    }
+                });
+            });
+            
+            // إغلاق القوائم المنسدلة عند النقر خارجها
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+            });
+            
+            // ======================
+            // إدارة التبويبات
+            // ======================
+            const profileTabs = document.querySelectorAll('.profile-tab');
+            
+            profileTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // إزالة النشاط من جميع التبويبات
+                    profileTabs.forEach(t => t.classList.remove('active'));
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع المحتويات
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    // عرض المحتوى المحدد
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // ======================
+            // إدارة الجداول
+            // ======================
+            const tableActions = document.querySelectorAll('.table-actions button');
+            tableActions.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const action = this.querySelector('i').className;
+                    const row = this.closest('tr');
+                    const employeeName = row.querySelector('.table-user-name').textContent;
+                    
+                    if (action.includes('fa-eye')) {
+                        showNotification('success', 'عرض الموظف', `عرض تفاصيل الموظف: ${employeeName}`);
+                    } else if (action.includes('fa-edit')) {
+                        showNotification('info', 'تعديل الموظف', `فتح نموذج تعديل الموظف: ${employeeName}`);
+                    } else if (action.includes('fa-trash')) {
+                        if (confirm(`هل أنت متأكد من حذف الموظف ${employeeName}؟`)) {
+                            row.remove();
+                            updateEmployeeCount();
+                            showNotification('success', 'حذف الموظف', `تم حذف الموظف ${employeeName} بنجاح`);
+                        }
+                    }
+                });
+            });
+            
+            // تحديث عدد الموظفين بعد الحذف
+            function updateEmployeeCount() {
+                const employeeCount = document.querySelectorAll('.table tbody tr').length;
+                document.querySelector('.stat-card.primary .stat-value').textContent = employeeCount;
+                
+                // تحديث العداد في القائمة الجانبية
+                const menuBadge = document.querySelector('.menu-item:nth-child(2) .menu-badge');
+                if (menuBadge) {
+                    menuBadge.textContent = employeeCount;
+                }
+            }
+            
+            // ======================
+            // إدارة النماذج
+            // ======================
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // هنا يمكنك إضافة منطق لحفظ البيانات
+                    const formData = new FormData(this);
+                    const formValues = Object.fromEntries(formData.entries());
+                    console.log('تم حفظ البيانات:', formValues);
+                    
+                    // عرض رسالة نجاح
+                    showNotification('success', 'تم بنجاح', 'تم حفظ البيانات بنجاح');
+                });
+            });
+            
+            // ======================
+            // إدارة الأزرار
+            // ======================
+            const addEmployeeBtn = document.querySelector('.page-header .btn-primary');
+            if (addEmployeeBtn) {
+                addEmployeeBtn.addEventListener('click', function() {
+                    const modal = document.getElementById('addEmployeeModal');
+                    if (modal) {
+                        modal.classList.add('show');
+                    }
+                });
+            }
+            
+            // ======================
+            // إدارة المودال
+            // ======================
+            const modalCloseBtns = document.querySelectorAll('[data-dismiss="modal"]');
+            modalCloseBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            });
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('show');
+                }
+            });
+            
+            // ======================
+            // إدارة التقويم
+            // ======================
+            const calendarNavBtns = document.querySelectorAll('.calendar-nav-btn');
+            calendarNavBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // هنا يمكنك إضافة منطق للتنقل بين الأشهر
+                    console.log('تم النقر على زر التنقل في التقويم');
+                });
+            });
+            
+            // ======================
+            // إدارة الأحداث في التقويم
+            // ======================
+            const calendarEvents = document.querySelectorAll('.day-event');
+            calendarEvents.forEach(event => {
+                event.addEventListener('click', function() {
+                    const eventDate = this.closest('.calendar-day').querySelector('.day-number').textContent;
+                    const eventText = this.textContent;
+                    showNotification('info', 'حدث في التقويم', `حدث في يوم ${eventDate}: ${eventText}`);
+                });
+            });
+            
+            // ======================
+            // تأثيرات الريبل للأزرار
+            // ======================
+            const buttons = document.querySelectorAll('.btn:not(.no-ripple)');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // ======================
+            // إدارة الإخطارات
+            // ======================
+            function showNotification(type, title, message) {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${getNotificationIcon(type)} notification-icon"></i>
+                    <div class="notification-content">
+                        <div class="notification-title">${title}</div>
+                        <p class="notification-text">${message}</p>
+                    </div>
+                    <button class="notification-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // إظهار الإخطار
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 100);
+                
+                // إخفاء الإخطار تلقائياً بعد 5 ثواني
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 5000);
+                
+                // إغلاق الإخطار عند النقر على زر الإغلاق
+                const closeBtn = notification.querySelector('.notification-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        notification.classList.remove('show');
+                        setTimeout(() => {
+                            notification.remove();
+                        }, 300);
+                    });
+                }
+                
+                return notification;
+            }
+            
+            function getNotificationIcon(type) {
+                const icons = {
+                    'success': 'check-circle',
+                    'error': 'exclamation-circle',
+                    'warning': 'exclamation-triangle',
+                    'info': 'info-circle'
+                };
+                return icons[type] || 'info-circle';
+            }
+            
+            // ======================
+            // تأثيرات الحركة
+            // ======================
+            function initAOS() {
+                const aosElements = document.querySelectorAll('[data-aos]');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('aos-animate');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1
+                });
+                
+                aosElements.forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+            // تهيئة تأثيرات الحركة
+            initAOS();
+            
+            // ======================
+            // تحميل البيانات الأولية
+            // ======================
+            function loadInitialData() {
+                // هذه مجرد محاكاة - في التطبيق الحقيقي ستأتي البيانات من API
+                const employees = [
+                    { id: 1, name: 'أحمد محمد', department: 'التطوير', position: 'مطور ويب', status: 'active' },
+                    { id: 2, name: 'سارة عبدالله', department: 'التصميم', position: 'مصممة جرافيك', status: 'active' },
+                    { id: 3, name: 'خالد سعيد', department: 'المبيعات', position: 'مندوب مبيعات', status: 'inactive' },
+                    { id: 4, name: 'نورا أحمد', department: 'التسويق', position: 'مسؤولة تسويق', status: 'active' },
+                    { id: 5, name: 'محمد علي', department: 'الدعم الفني', position: 'فني دعم', status: 'pending' }
+                ];
+                
+                // يمكنك استخدام هذه البيانات لتحديث الواجهة
+                console.log('تم تحميل بيانات الموظفين:', employees);
+            }
+            
+            // تحميل البيانات عند بدء التشغيل
+            loadInitialData();
+            
+            // ======================
+            // محاكاة تحميل الرسوم البيانية
+            // ======================
+            setTimeout(() => {
+                const chartPlaceholders = document.querySelectorAll('.chart-placeholder');
+                chartPlaceholders.forEach(chart => {
+                    chart.innerHTML = '<div class="loader"></div>';
+                    
+                    setTimeout(() => {
+                        chart.innerHTML = `
+                            <img src="https://via.placeholder.com/600x300?text=رسم+بياني+تجريبي" alt="رسم بياني" style="width:100%;border-radius:8px;">
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color primary"></span>
+                                    <span>التطوير</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color secondary"></span>
+                                    <span>التصميم</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color accent"></span>
+                                    <span>المبيعات</span>
+                                </div>
+                            </div>
+                        `;
+                    }, 1500);
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
